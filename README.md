@@ -36,7 +36,7 @@
 <br>
 
 <p align="center">
-  <img src=".github/assets/analytics.png" alt="TRIMS analytics: total clicks, unique visitors, top sources and the share of human traffic" width="100%">
+  <img src=".github/assets/demo.gif" alt="A tour of TRIMS: workspace analytics, a new link with routing rules, the links list, styled QR codes and clicks by country" width="100%">
 </p>
 
 ## Why TRIMS
