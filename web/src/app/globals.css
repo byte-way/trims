@@ -1,0 +1,579 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chart axis lines in dark mode */
+.dark .recharts-cartesian-axis-line,
+.dark .recharts-cartesian-axis-tick-line {
+  stroke: var(--border-subtle) !important;
+}
+
+/* TRIMS design tokens */
+:root {
+  /* Page backgrounds, in three levels. #08080A is the one page black for the
+     whole product, marketing pages included. */
+  --bg-base:       #08080A;
+  --bg-elevated:   #101014;
+  --bg-overlay:    #16161C;
+
+  /* The -rgb triples let translucent colours be written as
+     rgba(var(--bg-elevated-rgb), 0.6). Tailwind drops an opacity modifier on a
+     var() colour, so this is the form that works. */
+  --bg-base-rgb:     8,8,10;
+  --bg-elevated-rgb: 16,16,20;
+  --bg-overlay-rgb:  22,22,28;
+
+  /* The wash colour. Depth in this UI comes from translucent overlays: on a dark
+     surface they add light, on a light surface they add dark. This one token
+     flips them all, and each use keeps its own alpha. */
+  --wash-rgb: 255,255,255;
+
+  /* The dark theme accent is a lighter blue, because #2563EB on near-black is
+     too dim to read as a link. The light theme block says what the accent is for. */
+  --accent:        #60A5FA;
+  --accent-rgb:    96,165,250;
+  --accent-hover:  #93C5FD;
+
+  /* Ink for inverted panels; the light theme block has the details. In dark mode
+     --brand is off-white, so an inverted panel is a light block with near-black
+     ink. */
+  --brand-ink-rgb: 8,8,10;
+
+  /* Borders */
+  --border-subtle:  rgba(255,255,255,0.06);
+  --border-default: rgba(255,255,255,0.09);
+  --border-strong:  rgba(255,255,255,0.15);
+
+  /* Text hierarchy */
+  --text-100: #F4F4F5;
+  --text-200: #A1A1AA;
+  --text-300: #71717A;
+  --text-400: #3F3F46;
+
+  /* Maximum contrast, one step above --text-100. It is only for small uppercase
+     letter-spaced labels such as sidebar section headings: at 11px with tracking,
+     --text-100 reads lighter than it measures. Body copy stays on --text-100, or
+     the hierarchy flattens. It is a token rather than a literal #000 so that it
+     stays visible on the dark theme. */
+  --text-max: #FFFFFF;
+  --text-100-rgb: 244,244,245;
+  --text-200-rgb: 161,161,170;
+  --text-300-rgb: 113,113,122;
+  --text-400-rgb: 63,63,70;
+
+  /* The brand colour: one monochrome ink for the whole product, marketing pages
+     included. Colour is kept for data (the --chart-* palette) and for states
+     (error, warning, success, info).
+
+     --brand-ink is the colour for text and icons on a brand fill, and it must
+     change with --brand. Here the brand is a light fill, so light page text on a
+     brand button would be white on white.
+
+     --brand-hover is brighter than --brand, because a light button that darkens
+     on hover looks disabled.
+
+     --brand-rgb exists because Tailwind cannot apply an opacity modifier to a
+     var() colour. Write bg-[rgba(var(--brand-rgb),0.1)] for a translucent fill. */
+  --brand:         #F3F1EC;
+  --brand-hover:   #FFFFFF;
+  --brand-soft:    #C4BFB6;
+  --brand-rgb:     243,241,236;
+  --brand-subtle:  rgba(243,241,236,0.10);
+  --brand-border:  rgba(243,241,236,0.22);
+
+  /* Text and icons on a brand fill. The brand is light in this theme, so white
+     text on it would be invisible. */
+  --brand-ink:     #08080A;
+
+  /* Chart palette: violet first, emerald second. Only charts use it. */
+  --chart-primary:        #A78BFA;
+  --chart-primary-dim:    rgba(167,139,250,0.12);
+  --chart-primary-glow:   rgba(167,139,250,0.25);
+
+  --chart-secondary:      #34D399;
+  --chart-secondary-dim:  rgba(52,211,153,0.10);
+
+  --chart-tertiary:       #60A5FA;
+  --chart-tertiary-dim:   rgba(96,165,250,0.10);
+
+  --chart-danger:         #F87171;
+  --chart-danger-dim:     rgba(248,113,113,0.10);
+
+  --chart-warning:        #FBBF24;
+
+  --chart-grid:           rgba(255,255,255,0.04);
+  --chart-tick:           #52525B;
+
+  --tooltip-bg:           #1C1C1F;
+  --tooltip-border:       rgba(255,255,255,0.1);
+  --tooltip-shadow:       0 12px 40px rgba(0,0,0,0.7);
+
+  --map-fill-empty:       #1F1F23;
+  --map-stroke:           rgba(255,255,255,0.06);
+  --map-hover:            rgba(167,139,250,1.0);
+
+  --sparkline-line:       rgba(167,139,250,0.8);
+  --sparkline-area:       rgba(167,139,250,0.08);
+
+  /* Semantic. Each colour also gets an -rgb triple for the same reason as
+     --brand-rgb above: alpha has to be expressed as rgba(var(--x-rgb), a),
+     never as a Tailwind /opacity modifier on a var() colour. */
+  --success:        #22C55E;
+  --success-rgb:    34,197,94;
+  --success-subtle: rgba(34,197,94,0.1);
+  --warning:        #F59E0B;
+  --warning-rgb:    245,158,11;
+  --warning-subtle: rgba(245,158,11,0.1);
+  --danger:         #EF4444;
+  --danger-rgb:     239,68,68;
+  --danger-subtle:  rgba(239,68,68,0.1);
+
+  /* Live indicator */
+  --live:           #22C55E;
+
+  /* Typography: Plus Jakarta Sans for text and Geist Mono for figures. The note
+     in layout.tsx explains the choice. */
+  --font-display: var(--font-jakarta), 'Geist', system-ui, sans-serif;
+  --font-body:    var(--font-jakarta), 'Geist', system-ui, sans-serif;
+  --font-mono:    'Geist Mono', 'JetBrains Mono', monospace;
+
+  /* Spacing unit */
+  --space: 4px;
+
+  /* Radius */
+  --r-sm:   4px;
+  --r-md:   6px;
+  --r-lg:   8px;
+  --r-xl:   12px;
+  --r-full: 9999px;
+
+  /* shadcn variables, mapped onto the tokens above */
+  --background: 240 8% 2%;
+  --foreground: 240 5% 96%;
+  --card: 240 5% 7%;
+  --card-foreground: 240 5% 96%;
+  --popover: 240 5% 11%;
+  --popover-foreground: 240 5% 96%;
+  --primary: 43 23% 94%;
+  --primary-foreground: 240 11% 4%;
+  --secondary: 240 4% 12%;
+  --secondary-foreground: 240 5% 96%;
+  --muted: 240 4% 12%;
+  --muted-foreground: 240 4% 64%;
+  --accent: 240 4% 12%;
+  --accent-foreground: 240 5% 96%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 4% 14%;
+  --input: 240 4% 14%;
+  --ring: 43 23% 94%;
+  --radius: 6px;
+  --sidebar: 240 6% 4%;
+  --sidebar-foreground: 240 5% 96%;
+  --sidebar-border: 240 4% 14%;
+  --sidebar-accent: 240 4% 12%;
+  --sidebar-accent-foreground: 240 5% 96%;
+}
+
+/* Light theme. :root holds the dark values and :root.light overrides them.
+   :root.light has the higher specificity, (0,2,0) against (0,1,0), so it wins
+   in any order and the dark block stays as it is.
+
+   The brand is monochrome, so light mode is a true inversion: --brand turns
+   black and --brand-ink turns white, and every var(--brand) and
+   var(--brand-ink) works in both themes without a per-theme case. */
+:root.light {
+  /* Surfaces. The page is a very light cool grey with pure white cards on it, so
+     a card is brighter than the page under it, just as elevated is lighter than
+     base in dark mode. The grey is light enough for marketing pages to read as
+     white, and the hairline border does the rest. */
+  --bg-base:       #F7F8FA;
+  --bg-elevated:   #FFFFFF;
+  /* Overlay must not be white. Segmented controls are a recessed track in
+     --bg-overlay with a raised pill in --bg-elevated, so with both white the
+     selected pill disappears. A light grey reads as recessed against a white card
+     and still works for popovers, which have their own border and shadow. */
+  --bg-overlay:    #F1F3F6;
+  --bg-base-rgb:     247,248,250;
+  --bg-elevated-rgb: 255,255,255;
+  --bg-overlay-rgb:  241,243,246;
+  --wash-rgb: 0,0,0;
+
+  /* Borders. rgba(0,0,0,0.10) gives a #E5E5E5 hairline over white. It has to read
+     as a clear line, because borders carry most of the depth in this theme. */
+  --border-subtle:  rgba(0,0,0,0.10);
+  --border-default: rgba(0,0,0,0.14);
+  --border-strong:  rgba(0,0,0,0.22);
+
+  /* Text. Light text on black reads brighter than its measured contrast, so a
+     straight inversion of the dark scale is too weak on white, and every tier here
+     is darker than that. --text-300, the muted tier, is darker still: it is used on
+     10-11px uppercase letter-spaced labels (sidebar sections, table headings, KPI
+     captions), where a grey looks a full step lighter than it measures.
+     --text-400 must pass WCAG AA at those sizes too. Purely decorative lines should
+     use --border-strong instead. */
+  --text-100: #141414;
+  --text-200: #383838;
+  --text-300: #4A4A4A;
+  --text-400: #5F5F5F;
+
+  /* True black, one step above --text-100. As in the dark block, it is only for
+     the small uppercase labels. */
+  --text-max: #000000;
+  --text-100-rgb: 20,20,20;
+  --text-200-rgb: 56,56,56;
+  --text-300-rgb: 74,74,74;
+  --text-400-rgb: 95,95,95;
+
+  /* Accent, for things you click inside content, such as links and focus rings.
+     Without it an inline link looks like the sentence around it, and an ink focus
+     ring disappears against ink text. Buttons stay black. Orange is not used,
+     because it is already the error colour. */
+  --accent:        #2563EB;
+  --accent-rgb:    37,99,235;
+  --accent-hover:  #1D4ED8;
+
+  /* Alpha-capable counterpart of --brand-ink, for inverted panels: a block with a
+     --brand background inside an otherwise light page. Text in such a panel cannot
+     use the page foregrounds, which are dark like the panel. Use --brand-ink for
+     solid text and this triple for muted text, and give the panel's primary
+     button a light fill with dark text. */
+  --brand-ink-rgb: 255,255,255;
+
+  /* The inversion. Black fill, white content on top of it. */
+  --brand:         #09090B;
+  --brand-hover:   #000000;
+  --brand-soft:    #52525B;
+  --brand-ink:     #FFFFFF;
+  --brand-rgb:     9,9,11;
+  --brand-subtle:  rgba(9,9,11,0.06);
+  --brand-border:  rgba(9,9,11,0.15);
+
+  /* Data keeps its hue but not its values. The dark palette is pastel because
+     pale colours carry on black, and the same pastels nearly vanish on white, so
+     these are saturated versions at about the same weight. Teal leads, so a data
+     series (teal) never looks like a link (blue, --accent). */
+  --chart-primary:        #0D9488;
+  --chart-primary-dim:    rgba(13,148,136,0.10);
+  --chart-primary-glow:   rgba(13,148,136,0.18);
+  --chart-secondary:      #2563EB;
+  --chart-secondary-dim:  rgba(37,99,235,0.10);
+  --chart-tertiary:       #7C3AED;
+  --chart-tertiary-dim:   rgba(124,58,237,0.10);
+  --chart-danger:         #DC2626;
+  --chart-danger-dim:     rgba(220,38,38,0.10);
+  --chart-warning:        #D97706;
+  --chart-grid:           rgba(0,0,0,0.06);
+  --chart-tick:           #A1A1AA;
+  --tooltip-bg:           #FFFFFF;
+  --tooltip-border:       rgba(0,0,0,0.10);
+  --tooltip-shadow:       0 12px 32px rgba(0,0,0,0.12);
+  --map-fill-empty:       #EDEFF2;
+  --map-stroke:           rgba(0,0,0,0.08);
+  --map-hover:            rgba(13,148,136,1.0);
+  --sparkline-line:       rgba(13,148,136,0.9);
+  --sparkline-area:       rgba(13,148,136,0.10);
+
+  /* Semantic colours darken for light mode. The dark-theme greens and ambers are
+     tuned for contrast against black and fail WCAG AA as text on white. */
+  --success:        #15803D;
+  --success-rgb:    21,128,61;
+  --success-subtle: rgba(21,128,61,0.10);
+  --warning:        #B45309;
+  --warning-rgb:    180,83,9;
+  --warning-subtle: rgba(180,83,9,0.10);
+  --danger:         #DC2626;
+  --danger-rgb:     220,38,38;
+  --danger-subtle:  rgba(220,38,38,0.10);
+  --live:           #15803D;
+
+  /* shadcn variables for the light theme. --background and --card must not both
+     be white, for the same reason as the surfaces above: most dashboard surfaces
+     are shadcn <Card>. */
+  --background: 220 20% 97%;
+  --foreground: 0 0% 9%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 9%;
+  --primary: 240 6% 4%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 5% 96%;
+  --secondary-foreground: 240 6% 4%;
+  --muted: 240 5% 96%;
+  /* Kept in step with --text-300 (#4A4A4A). This one matters more than the custom
+     tokens do: `text-muted-foreground` is the most-used text class in the
+     dashboard, so it sets the readability floor for the whole app. */
+  --muted-foreground: 0 0% 29%;
+  --accent: 240 5% 96%;
+  --accent-foreground: 240 6% 4%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 6% 90%;
+  --input: 240 6% 90%;
+  --ring: 240 6% 4%;
+  --radius: 6px;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 240 6% 4%;
+  --sidebar-border: 240 6% 90%;
+  --sidebar-accent: 240 5% 96%;
+  --sidebar-accent-foreground: 240 6% 4%;
+}
+
+/* The canvas behind every page follows the theme. It shows through on a phone's
+   overscroll bounce and below a 100vh layout that is taller than the screen. */
+html {
+  color-scheme: dark;
+  background: var(--bg-base);
+
+  /* Disable scroll anchoring: prevents auto-scroll when live feeds / animations
+
+     mutate DOM near the viewport (e.g. hero realtime activity stream) */
+  overflow-anchor: none;
+
+  /* Stop decorative orbs and floating chips from causing horizontal scroll on
+     mobile. clip, unlike hidden, does not make <html> a scroll container, which
+     would break position: sticky on the docs and legal sidebars. */
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-100);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-anchor: none;
+  overflow-x: clip;
+}
+
+/* Native controls and scrollbars follow the theme too. next-themes also writes this
+   inline once it hydrates; this covers the first paint before it does. */
+html.light {
+  color-scheme: light;
+}
+
+/* The dashboard shell owns scrolling. Inside the app, <main> is the only
+   scroller and the shell is exactly one screen tall (see the dashboard layout).
+   The document underneath must not move, or a drag on the header or past the
+   last row of <main> pulls the whole app up and shows the canvas. The dashboard
+   layout sets app-shell on <html> while it is mounted, so marketing and docs
+   pages keep normal scrolling. */
+html.app-shell,
+html.app-shell body {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Global font */
+* {
+  font-family: var(--font-body);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Scrollbar
+
+   * scrollbar-width and scrollbar-color are the standard properties. Without
+     them Firefox ignores the WebKit rules below. thin is as narrow as it goes.
+   * On Windows, Chromium draws stepper arrows at both ends of the track unless
+     ::-webkit-scrollbar-button is removed.
+   * The thumb is inset with a transparent border rather than made narrower, so
+     the grab target stays usable while the visible line stays thin. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 8px;
+  /* 2px of transparent padding on each side: an 8px-wide hit area that reads as a
+     4px line. background-clip keeps the border from being painted. */
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong, var(--text-400)); background-clip: content-box; }
+
+/* No stepper arrows, and no filled square where the two bars meet. */
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+::-webkit-scrollbar-corner { background: transparent; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+
+/* Selection */
+::selection { background: rgba(var(--brand-rgb),0.25); }
+
+/* No autofill yellow */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 30px var(--bg-overlay) inset !important;
+  -webkit-text-fill-color: var(--text-100) !important;
+}
+
+/* Live pulse animation */
+@keyframes live-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
+  }
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--live);
+  border-radius: 50%;
+  animation: live-pulse 1.5s ease infinite;
+}
+
+/* Shimmer animation for skeletons */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 0%,
+    var(--bg-overlay) 50%,
+    var(--bg-elevated) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+
+  100% { background-position: -200% 0; }
+}
+
+/* Focus visible */
+@layer utilities {
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+/* Hide the native password reveal and clear buttons (Edge and IE), so password
+   fields show only our own eye toggle instead of two. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* ML insight message cards. The staggered fade-in comes from an inline
+   animation-delay on each card. On hover the border deepens and the shadow
+   lifts without a transform, so a long feed never shifts under the cursor.
+   Colours arrive as per-card custom properties set from the insight's tone. */
+@keyframes ml-insight-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.ml-insight {
+  border-color: var(--ml-edge);
+  border-left-color: var(--ml-accent);
+  animation: ml-insight-in 300ms ease-out both;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ml-insight:hover {
+  border-color: var(--ml-edge-strong);
+  border-left-color: var(--ml-accent);
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.85);
+}
+
+/* Respect reduced-motion preferences across marketing and product surfaces. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Operator console theme: pure black, scoped to .admin-shell on the admin
+   layout root. The console looks plainer than the customer app on purpose, so
+   an operator always knows whether they are looking at their own dashboard or
+   at someone else's data.
+
+   It overrides tokens instead of restyling components, so every shared Card,
+   Input, Button and DropdownMenu inside the console picks it up, and new pages
+   are black by default. --card and --popover are HSL triplets, read as
+   hsl(var(--card)), while the --bg-* tokens are hex, so this block sets both. */
+.admin-shell {
+  --bg-base:     #000000;
+  --bg-elevated: #000000;
+  --bg-overlay:  #0A0A0A;
+  --border-subtle:  rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong:  rgba(255, 255, 255, 0.18);
+  --text-100: #EDEDED;
+  --text-200: #A1A1A1;
+  --text-300: #8F8F8F;
+  --text-400: #6B6B6B;
+
+  /* The console is always dark, so maximum contrast is white. Declared rather than
+     inherited so this shell never depends on which theme wraps it. */
+  --text-max: #FFFFFF;
+
+  /* The console accent is near-white. Colour in the console is kept for meaning
+     (red is destructive, amber is at risk, green is healthy), never for
+     decoration. */
+  --brand:        #FFFFFF;
+  --brand-hover:  #E5E5E5;
+  --brand-subtle: rgba(255, 255, 255, 0.08);
+  --brand-border: rgba(255, 255, 255, 0.20);
+  --background: 0 0% 0%;
+  --foreground: 0 0% 93%;
+  --card: 0 0% 0%;
+  --card-foreground: 0 0% 93%;
+  --popover: 0 0% 4%;
+  --popover-foreground: 0 0% 93%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 0 0% 63%;
+  --accent: 0 0% 10%;
+  --accent-foreground: 0 0% 93%;
+  --border: 0 0% 15%;
+  --input: 0 0% 15%;
+  --ring: 0 0% 32%;
+  background: #000000;
+}
+
+/* The console's primary button is white on black, scoped to the shell so the
+   customer app's buttons are untouched. */
+.admin-shell .bg-primary {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.admin-shell .bg-primary:hover {
+  background-color: #E5E5E5;
+}
+
+/* Tabular figures for every number in the console. Operators compare columns of
+   counts, and proportional digits make that measurably harder to scan. */
+.admin-shell .tabnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

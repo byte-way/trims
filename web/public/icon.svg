@@ -1,0 +1,21 @@
+<!-- TRIMS mark: the three bars from components/brand/logo.tsx, at the same
+     proportions, on a transparent background.
+
+     A standalone SVG has no page around it, so it cannot read the brand CSS variable the
+     way logo.tsx does. The two colors below are the two values that variable takes; update
+     them by hand if the theme changes. The media query follows the browser's color scheme,
+     because the icon is drawn on the tab strip, not on the page.
+
+     XML forbids double hyphens inside a comment, and a favicon that does not parse falls
+     back to the browser's default icon, so keep them out of this comment. -->
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TRIMS">
+  <style>
+    .trims-bar { fill: #09090B; }
+    @media (prefers-color-scheme: dark) {
+      .trims-bar { fill: #F3F1EC; }
+    }
+  </style>
+  <rect class="trims-bar" x="6" y="9" width="36" height="7" rx="3.5"/>
+  <rect class="trims-bar" x="6" y="20.5" width="24" height="7" rx="3.5"/>
+  <rect class="trims-bar" x="6" y="32" width="13" height="7" rx="3.5"/>
+</svg>

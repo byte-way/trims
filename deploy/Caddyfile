@@ -1,0 +1,8 @@
+# Used by the tls profile of docker-compose.yml. Caddy gets the certificate for
+# $DOMAIN, sends the live-dashboard socket to the server and everything else to
+# the web app, which forwards API calls and short links on.
+{$DOMAIN} {
+	@socket path /ws
+	reverse_proxy @socket server:8080
+	reverse_proxy web:3000
+}

@@ -1,0 +1,15 @@
+# LF everywhere. The server checksums each migration file at start, so a
+# migration checked out with CRLF would stop it from booting.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.mmdb binary
+*.pem binary
+*.dump binary

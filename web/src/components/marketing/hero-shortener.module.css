@@ -1,0 +1,437 @@
+.form {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  color: var(--text-100);
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.labelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.labelRow .label { margin-bottom: 0; }
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-300);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.hint::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--home-sage, var(--brand));
+  content: "";
+}
+
+.primaryRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-border);
+}
+
+.fieldIcon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--text-300);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-100);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.input::placeholder {
+  color: var(--text-300);
+  opacity: 1;
+}
+
+.submit,
+.copy {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.submit {
+  min-width: 158px;
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+.submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.submit:focus-visible,
+.copy:focus-visible,
+.customizeToggle:focus-visible,
+.resultInput:focus-visible,
+.accountPrompt a:focus-visible,
+.quotaPrompt a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.metaRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 3px;
+}
+
+.customize {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.customizeToggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+  color: var(--text-200);
+  font-size: 14px;
+  line-height: 20px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.customizeToggle::-webkit-details-marker {
+  display: none;
+}
+
+.customizeToggle > svg {
+  flex: 0 0 auto;
+  transition: transform 160ms ease;
+}
+
+.customize[open] .customizeToggle > svg {
+  transform: rotate(180deg);
+}
+
+.optional {
+  color: var(--text-300);
+}
+
+.aliasPanel {
+  max-width: 360px;
+  padding-bottom: 12px;
+}
+
+.aliasPanel .field {
+  gap: 0;
+}
+
+.prefix {
+  flex: 0 0 auto;
+  color: var(--text-200);
+  font-size: 16px;
+}
+
+.quota {
+  flex: 0 1 auto;
+  padding: 12px 0;
+  color: var(--text-200);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: right;
+}
+
+.quotaSummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 7px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.quotaSummary strong {
+  color: var(--text-100);
+  font-weight: 600;
+}
+
+.quotaSeparator {
+  color: var(--text-300);
+}
+
+.quotaPrompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 5px;
+  margin: 3px 0 0;
+}
+
+.quotaPrompt a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 2px;
+  color: var(--text-100);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.result {
+  margin-top: 8px;
+  padding: 14px 16px 8px;
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+  background: var(--brand-subtle);
+}
+
+.resultTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.resultRow {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.resultInput {
+  min-width: 0;
+  min-height: 44px;
+  flex: 1 1 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--text-100);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.copy {
+  min-height: 44px;
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-color: var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--text-100);
+  font-size: 14px;
+}
+
+.copy:hover {
+  border-color: var(--brand-border);
+  background: var(--bg-overlay);
+}
+
+.copyError {
+  margin: 8px 0 0;
+  color: var(--text-200);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.accountPrompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 5px;
+  margin: 0;
+  color: var(--text-200);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.accountPrompt a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 5px;
+  border-radius: 3px;
+  color: var(--text-100);
+  font-weight: 600;
+}
+
+.accountPrompt a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-overlay);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.error > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.error p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .input,
+  .resultInput {
+    font-size: 16px;
+  }
+
+  .metaRow {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .customize {
+    width: 100%;
+  }
+
+  .quota {
+    padding: 0 0 8px;
+    text-align: left;
+  }
+
+  .quotaSummary,
+  .quotaPrompt {
+    justify-content: flex-start;
+  }
+
+  .aliasPanel {
+    max-width: none;
+  }
+
+  .accountPrompt {
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 479px) {
+  .primaryRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .submit {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .result {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .accountPrompt {
+    display: block;
+  }
+
+  .accountPrompt > span {
+    display: block;
+    margin-top: -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  .submit,
+  .copy,
+  .customizeToggle > svg {
+    transition: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}

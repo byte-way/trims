@@ -1,0 +1,21 @@
+{
+  "name": "trims-qr-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Localhost-only QR renderer for the Trims Go backend: qr-code-styling + sharp, every output decoded with zxing-wasm before it is returned.",
+  "type": "module",
+  "main": "server.mjs",
+  "engines": { "node": ">=20.9.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/sniff.test.mjs test/render.test.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "jsdom": "^25.0.1",
+    "qr-code-styling": "^1.9.2",
+    "sharp": "^0.35.5",
+    "simple-icons": "^13.21.0",
+    "zxing-wasm": "^2.1.0"
+  }
+}

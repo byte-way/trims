@@ -1,0 +1,20 @@
+# TRIMS
+
+> Link management for branded short links, dynamic QR codes, and privacy-aware analytics.
+
+## Documentation
+
+- [Documentation](https://trims.app/docs): Product concepts and setup guidance.
+- [API reference](https://trims.app/api-reference): Authentication and endpoint usage.
+- [OpenAPI specification](https://api.trims.app/openapi.json): OpenAPI 3.0 JSON for the public REST API.
+- [Sitemap](https://trims.app/sitemap.xml): Public pages available to crawlers.
+
+## Product
+
+- [Features](https://trims.app/features): Link, QR, analytics, and workspace capabilities.
+- [Pricing](https://trims.app/pricing): Plans and limits.
+- [Security](https://trims.app/security): Security and privacy controls.
+
+## API
+
+The API origin is https://api.trims.app. Public API endpoints use the /api/v1 prefix. Authenticate with a scoped API key as `Authorization: Bearer trims_xxx`. API errors use JSON with `code`, `message`, `status`, and `resolution` fields.

@@ -1,0 +1,13 @@
+# Cloudflare Pages configuration for the TRIMS Next.js frontend
+# (built with @cloudflare/next-on-pages).
+name = "trims-frontend"
+compatibility_date = "2024-09-23"
+# nodejs_compat_populate_process_env makes Pages environment variables readable
+# from process.env at runtime. It is implied by compatibility dates on or after
+# 2025-04-01, but this project is pinned earlier, so request it explicitly:
+# src/middleware.ts reads EDGE_FORWARD_SECRET per request rather than relying on
+# build-time inlining.
+# Tracking proxy requests use cache: "no-store". The pinned date predates its
+# default support (2024-11-11), so enable Request.cache explicitly.
+compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env", "cache_option_enabled"]
+pages_build_output_dir = ".vercel/output/static"

@@ -1,0 +1,48 @@
+name: web
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/web.yml"]
+  pull_request:
+    paths: ["web/**", ".github/workflows/web.yml"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: web
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      SENTRY_AUTH_TOKEN: ""
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+
+      # Cloudflare Pages runs every route on the edge runtime. This names the
+      # file that breaks the rule, which the Pages adapter does not.
+      - run: node scripts/check-edge-runtime.mjs
+
+      - run: node scripts/check-discovery-links.mjs
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npx next build
+      - run: node scripts/check-pages-compat.mjs
+
+      # The same command the Cloudflare Pages project runs.
+      - run: npx @cloudflare/next-on-pages@1 --custom-entrypoint=./src/edge-entry.ts
+      - run: test -e .vercel/output/static/_worker.js

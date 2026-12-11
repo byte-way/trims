@@ -1,0 +1,51 @@
+# Git
+.git
+.gitignore
+
+# Node
+node_modules
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+*.test
+*.out
+vendor/
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Environment and other secret-bearing files. The builder stage runs
+# `COPY . .`, so anything not listed here lands in the build context and in the
+# builder layers (cache, CI cache export).
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.pgpass*
+backups/
+*.dump
+*.sql.gz
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+trims
