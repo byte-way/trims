@@ -15,14 +15,15 @@ import { SITE_ORIGIN } from "./seo";
 // the backend CORS allows the frontend origin.
 const PROD_API_ORIGIN = "https://api.trims.app";
 
+const EXPLICIT_API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
 const SAME_ORIGIN = process.env.NEXT_PUBLIC_API_SAME_ORIGIN === "true";
 
-/** Base URL of the public REST API, as shown in the docs and settings. */
-export const PUBLIC_API_BASE = `${SAME_ORIGIN ? SITE_ORIGIN : PROD_API_ORIGIN}/api/v1`;
+/** Absolute URLs for links and examples that users copy out of the app. */
+export const PUBLIC_API_ORIGIN = EXPLICIT_API_ORIGIN || (SAME_ORIGIN ? SITE_ORIGIN : PROD_API_ORIGIN);
+export const PUBLIC_API_BASE = `${PUBLIC_API_ORIGIN}/api/v1`;
 
 function resolveApiOrigin(): string {
-  const explicit = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
-  if (explicit) return explicit;
+  if (EXPLICIT_API_ORIGIN) return EXPLICIT_API_ORIGIN;
   if (SAME_ORIGIN) return "";
   if (typeof window !== "undefined") {
     const h = window.location.hostname;

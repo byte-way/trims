@@ -398,6 +398,38 @@ test("a self-hosted build proxies short links to its own server", async () => {
   assert.equal(page.kind, "next");
 });
 
+// Public API URLs in the documentation
+
+test("documentation pages do not hard-code the hosted API", () => {
+  for (const page of ["docs", "api-reference"]) {
+    const source = readFileSync(resolve(`src/app/${page}/page.tsx`), "utf8");
+    assert.doesNotMatch(source, /api\.trims\.app/, page);
+  }
+});
+
+test("public API URLs use the configured installation", () => {
+  const selfHosted = {
+    NEXT_PUBLIC_API_SAME_ORIGIN: "true",
+    NEXT_PUBLIC_SITE_ORIGIN: "https://links.example:8443/",
+  };
+  for (const [env, origin] of [
+    [{}, "https://api.trims.app"],
+    [selfHosted, "https://links.example:8443"],
+    [{ ...selfHosted, NEXT_PUBLIC_API_URL: "https://api.example/" }, "https://api.example"],
+  ]) {
+    const seo = load("src/lib/seo.ts", { process: { env } });
+    const backend = load("src/lib/backend.ts", {
+      process: { env },
+      require(id) {
+        assert.equal(id, "./seo");
+        return seo;
+      },
+    });
+    assert.equal(backend.PUBLIC_API_ORIGIN, origin);
+    assert.equal(backend.PUBLIC_API_BASE, `${origin}/api/v1`);
+  }
+});
+
 // route params in API paths
 
 test("campaign API paths keep a crafted id inside one path segment", async () => {
