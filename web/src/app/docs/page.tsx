@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import { PUBLIC_API_ORIGIN } from "@/lib/backend";
 import { LogoMark } from "@/components/brand/logo";
 import {
   IconArrowRight, IconArrowUpRight, IconBook, IconBolt, IconCheck,
@@ -36,7 +37,7 @@ const C = {
   amber: "var(--warning)", sky: "rgb(var(--accent-rgb))", brandSoft: "var(--brand-soft)",
 };
 
-const BASE_URL = "https://api.trims.app/api";
+const BASE_URL = `${PUBLIC_API_ORIGIN}/api`;
 
 // Sidebar navigation model. `keywords` carries the terms and synonyms a person
 // would type for each section, so a real question ("how do I rotate an

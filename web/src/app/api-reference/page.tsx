@@ -10,7 +10,7 @@ import {
   IconSparkles, IconFileText,
 } from "@tabler/icons-react";
 import { CodeBlock, Callout, PropTable, Endpoint, Section, P, H3, Code, Li } from "@/components/docs/primitives";
-import { PUBLIC_API_BASE } from "@/lib/backend";
+import { PUBLIC_API_BASE, PUBLIC_API_ORIGIN } from "@/lib/backend";
 
 // TRIMS API Reference: the complete rest API surface (/api/v1/*).
 // Accurate to the backend: Bearer trims_ tokens, scoped, same-host base URL.
@@ -28,7 +28,6 @@ const C = {
   amber: "var(--warning)", sky: "rgb(var(--accent-rgb))", brandSoft: "var(--brand-soft)",
 };
 
-// Public API base (same host as the app, versioned under /api/v1).
 const BASE = PUBLIC_API_BASE;
 
 type NavItem = { id: string; label: string };
@@ -199,7 +198,7 @@ function ApiContent({ go }: { go: (id: string) => void }) {
         <P>All public API endpoints live under a single versioned base path on your TRIMS host:</P>
         <CodeBlock lang="text" title="Base URL" code={BASE} />
         <P>The version is pinned in the path (<Code>/v1</Code>). Backwards-incompatible changes ship under a new version; additive changes (new fields, new endpoints) may arrive within <Code>v1</Code>, so write clients that ignore unknown fields.</P>
-        <Callout type="tip" title="Custom domains">API calls always go to <Code>api.trims.app</Code>, including calls about links on your own domains.</Callout>
+        <Callout type="tip" title="Custom domains">API calls always go to <Code>{PUBLIC_API_ORIGIN}</Code>, including calls about links on your own domains.</Callout>
       </Section>
 
       <Section id="authentication" eyebrow="Overview" title="Authentication">
@@ -427,7 +426,7 @@ console.log(link.shortUrl);`} />
             <li key={i} className="flex gap-3 text-[15px] leading-[1.7] text-[var(--brand-soft)]"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--brand-subtle)] text-[12px] font-bold text-[var(--brand-soft)]">{i + 1}</span>{s}</li>
           ))}
         </ol>
-        <CodeBlock lang="bash" title="Exchange the code" code={`curl -X POST https://api.trims.app/oauth/token \\
+        <CodeBlock lang="bash" title="Exchange the code" code={`curl -X POST ${PUBLIC_API_ORIGIN}/oauth/token \\
   -d grant_type=authorization_code \\
   -d code=$AUTH_CODE \\
   -d client_id=$CLIENT_ID \\
