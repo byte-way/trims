@@ -316,9 +316,8 @@ export default function ApiTokensPage() {
             </div>
           </div>
           <Button variant="outline" size="sm" asChild className="gap-1.5 shrink-0">
-            {/* The spec is a static file (public/openapi.json, also served by the
-                backend at /openapi.json). /api/v1/openapi.json doesn't exist. */}
-            <a href="/openapi.json" target="_blank" rel="noreferrer">
+            {/* The API serves the spec, so this works on self-hosted installs too. */}
+            <a href={`${PUBLIC_API_BASE}/openapi.json`} target="_blank" rel="noreferrer">
               <IconExternalLink className="h-3.5 w-3.5" /> OpenAPI Spec
             </a>
           </Button>

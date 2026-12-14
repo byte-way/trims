@@ -1,5 +1,5 @@
-// The Go server that /api, /auth and short links are proxied to. Local dev
-// uses the server on :8080; web/Dockerfile sets the server's private address.
+// The Go server that /api, /auth, /oauth and short links are proxied to. Local
+// dev uses the server on :8080; web/Dockerfile sets the server's private address.
 const BACKEND_URL = (process.env.BACKEND_URL || "http://localhost:8080").replace(/\/+$/, "");
 
 // Browser safety headers for every page of the website. They stop other sites
@@ -77,8 +77,8 @@ const nextConfig = {
       return { beforeFiles: [], afterFiles: [], fallback: [] };
     }
     return {
-      // beforeFiles rules run before pages and public files, so the API and
-      // auth routes always reach the Go server.
+      // beforeFiles rules run before pages and public files, so the API, auth
+      // and OAuth routes always reach the Go server.
       beforeFiles: [
         {
           // Public dashboard data. Must come before the /api/:path* catch-all.
@@ -92,6 +92,11 @@ const nextConfig = {
         {
           source: "/auth/:path*",
           destination: `${BACKEND_URL}/auth/:path*`,
+        },
+        {
+          // OAuth apps use /oauth/authorize and /oauth/token on this origin.
+          source: "/oauth/:path*",
+          destination: `${BACKEND_URL}/oauth/:path*`,
         },
       ],
       // afterFiles rules run only when no page or public file matches, so

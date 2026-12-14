@@ -528,6 +528,27 @@ test("production builds do not let the image optimizer fetch localhost", async (
   }
 });
 
+test("a self-hosted build proxies OAuth to its own server", async () => {
+  const before = process.env.CF_PAGES;
+  delete process.env.CF_PAGES;
+  try {
+    const config = (await import(new URL("../next.config.mjs?self-hosted", import.meta.url))).default;
+    const { beforeFiles } = await config.rewrites();
+    const backend = (process.env.BACKEND_URL || "http://localhost:8080").replace(/\/+$/, "");
+    const rule = beforeFiles.find((r) => r.source === "/oauth/:path*");
+    assert.ok(rule, "next.config.mjs proxies /oauth/*");
+    assert.equal(rule.destination, `${backend}/oauth/:path*`);
+  } finally {
+    if (before !== undefined) process.env.CF_PAGES = before;
+  }
+});
+
+test("the API tokens page links to the spec the API serves", () => {
+  const source = readFileSync(resolve("src/app/(dashboard)/api-tokens/page.tsx"), "utf8");
+  assert.doesNotMatch(source, /href="\/openapi\.json"/);
+  assert.match(source, /\$\{PUBLIC_API_BASE\}\/openapi\.json/);
+});
+
 // sign-in redirect keeps the query
 
 test("a signed-out deep link keeps its query through sign-in, and stays on this site", async () => {
